@@ -213,7 +213,9 @@ export function CarSelectPage({
   }
 
   function enterCompare() {
-    const fromChecked = checkedIds.slice(0, 5);
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 720;
+    const max = isMobile ? 2 : 5;
+    const fromChecked = checkedIds.slice(0, max);
     const slots = fromChecked.length >= 2
       ? fromChecked
       : [...fromChecked, ...Array(2 - fromChecked.length).fill("")];
@@ -247,7 +249,9 @@ export function CarSelectPage({
   }
 
   if (compareMode) {
-    const comparedCars = compareIds.map((id) => cars.find((c) => c.id === id) ?? null);
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 720;
+    const visibleIds = isMobile ? compareIds.slice(0, 2) : compareIds;
+    const comparedCars = visibleIds.map((id) => cars.find((c) => c.id === id) ?? null);
 
     return (
       <div className="car-select-page compare-mode">
@@ -255,7 +259,7 @@ export function CarSelectPage({
           <button type="button" className="compare-btn" onClick={exitCompare}>
             {t("exitCompare")}
           </button>
-          {compareIds.length < 5 && (
+          {!isMobile && compareIds.length < 5 && (
             <button
               type="button"
               className="add-compare-slot"
@@ -270,7 +274,7 @@ export function CarSelectPage({
         <CompareTable
           cars={comparedCars}
           onChangeSlot={setCompareSlot}
-          onRemoveSlot={compareIds.length > 2 ? removeCompareSlot : undefined}
+          onRemoveSlot={!isMobile && compareIds.length > 2 ? removeCompareSlot : undefined}
         />
       </div>
     );
