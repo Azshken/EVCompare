@@ -56,7 +56,7 @@ export function BlogPage({ onBack }: { onBack: () => void }) {
               </tr>
               <tr style={{ borderBottom: '1px solid var(--color-border)' }}>
                 <td style={{ padding: '0.6rem', verticalAlign: 'top' }}>Kľúčové materiály</td>
-                <td style={{ padding: '0.6rem', verticalAlign: 'top' }}Železo a fosfát – žiadny nikel ani kobalt</td>
+                <td style={{ padding: '0.6rem', verticalAlign: 'top' }}>Železo a fosfát – žiadny nikel ani kobalt</td>
                 <td style={{ padding: '0.6rem', verticalAlign: 'top' }}>Nikel, mangán a kobalt</td>
               </tr>
               <tr style={{ borderBottom: '1px solid var(--color-border)' }}>

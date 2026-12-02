@@ -252,7 +252,7 @@ const DICT = {
   },
   privacySharing: {
     en: "With your consent we share the lead with selected partner dealerships so they can contact you about the models you showed interest in.",
-    sk: "S vašim súhlasom zdieľame dopyt s vybranými partnerskými predajcami, aby vás mohli kontaktovať ohľadom modelov, o ktoré ste prejavili záujem.",
+    sk: "S vaším súhlasom zdieľame dopyt s vybranými partnerskými predajcami, aby vás mohli kontaktovať ohľadom modelov, o ktoré ste prejavili záujem.",
   },
   privacyRetention: {
     en: "We keep leads for up to 24 months or until you withdraw consent. You can request deletion at any time.",
