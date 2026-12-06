@@ -1,5 +1,6 @@
 import { useRef, useState, type TouchEvent } from "react";
 import { useI18n, type DictKey } from "../../i18n";
+import { useCurrency } from "../../currency";
 import { cars, type EvModel } from "./CarSelectPage";
 
 interface CarDetailsPageProps {
@@ -195,13 +196,10 @@ export function CarDetailsPage({ carId, onBack, onNavigate }: CarDetailsPageProp
     touchStartY.current = null;
   }
 
+  const { formatPrice: fmt } = useCurrency();
   function formatPrice(value: number | null) {
     if (value == null) return "–";
-    return new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency: "EUR",
-      maximumFractionDigits: 0,
-    }).format(value);
+    return fmt(value, 0);
   }
 
   const rangeDelta = deltaNum(car?.range, prev?.range, true, " km");
