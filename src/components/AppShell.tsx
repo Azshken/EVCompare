@@ -104,26 +104,6 @@ export function AppShell({ children, title }: AppShellProps) {
           >
             {t('blogNav')}
           </button>
-          <div className="currency-switch" role="group" aria-label="Currency">
-            <button
-              type="button"
-              className={`currency-btn ${currency === 'EUR' ? 'is-active' : ''}`}
-              onClick={() => setCurrency('EUR')}
-              aria-label="Euro"
-              title="Euro"
-            >
-              €
-            </button>
-            <button
-              type="button"
-              className={`currency-btn ${currency === 'CZK' ? 'is-active' : ''}`}
-              onClick={() => setCurrency('CZK')}
-              aria-label="Czech koruna"
-              title="Czech koruna"
-            >
-              Kč
-            </button>
-          </div>
           <div className="lang-switch" role="group" aria-label="Language">
             <button
               type="button"
@@ -144,6 +124,15 @@ export function AppShell({ children, title }: AppShellProps) {
               <FlagSK />
             </button>
           </div>
+          <button
+            type="button"
+            className="currency-btn"
+            onClick={() => setCurrency(currency === 'EUR' ? 'CZK' : 'EUR')}
+            aria-label={currency === 'EUR' ? 'Switch to Czech koruna' : 'Switch to Euro'}
+            title={currency === 'EUR' ? 'Switch to Kč' : 'Switch to €'}
+          >
+            {currency === 'EUR' ? '€' : 'Kč'}
+          </button>
           <button
             type="button"
             className="theme-toggle"
