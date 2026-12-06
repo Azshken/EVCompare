@@ -1,8 +1,8 @@
 import { useMemo } from "react";
-import { formatEuro } from "../../utils/format";
 import { calculateMonthlyPayment } from "../../utils/finance";
 import { MetricCard } from "../common/MetricCard";
 import { useI18n } from "../../i18n";
+import { useCurrency } from "../../currency";
 
 interface LoanCalcPageProps {
   price: number;
@@ -31,6 +31,7 @@ export function LoanCalcPage({
   onAprChange,
 }: LoanCalcPageProps) {
   const { t } = useI18n();
+  const { formatPrice, toDisplay, fromDisplay } = useCurrency();
   const principal = Math.max(price - downPayment, 0);
 
   const monthlyPayment = useMemo(() => {
@@ -61,6 +62,8 @@ export function LoanCalcPage({
     onMonthsChange(years * 12);
   }
 
+  const displayPrice = Math.round(toDisplay(price));
+
   return (
     <div className="page-section loancalc-page">
       <section className="loan-setup-card surface-card">
@@ -79,13 +82,14 @@ export function LoanCalcPage({
               className="text-input"
               type="text"
               inputMode="numeric"
-              value={price === 0 ? "" : String(price)}
+              value={displayPrice === 0 ? "" : String(displayPrice)}
               placeholder="0"
               onChange={(e) => {
                 const cleaned = e.target.value
                   .replace(/[^\d]/g, "")
                   .replace(/^0+(?=\d)/, "");
-                onPriceChange(cleaned === "" ? 0 : Number(cleaned));
+                const displayVal = cleaned === "" ? 0 : Number(cleaned);
+                onPriceChange(fromDisplay(displayVal));
               }}
             />
           </div>
@@ -105,7 +109,7 @@ export function LoanCalcPage({
                     aria-pressed={isActive}
                   >
                     <span className="loan-option-percent">{percent}%</span>
-                    <span className="loan-option-amount">{formatEuro(amount, 0)}</span>
+                    <span className="loan-option-amount">{formatPrice(amount, 0)}</span>
                   </button>
                 );
               })}
@@ -170,11 +174,11 @@ export function LoanCalcPage({
 
           <div className="loan-highlight-value">
             <div className="loan-highlight-amount">
-              {formatEuro(monthlyPayment, 0)}
+              {formatPrice(monthlyPayment, 0)}
               <span>{t("perMonth")}</span>
             </div>
             <div className="loan-highlight-note">
-              {formatEuro(monthlyCostAfterSavings, 0)} {t("afterEvSavings")}
+              {formatPrice(monthlyCostAfterSavings, 0)} {t("afterEvSavings")}
             </div>
           </div>
         </div>
@@ -186,17 +190,17 @@ export function LoanCalcPage({
         <div className="metrics-grid">
           <MetricCard
             label={t("totalInterest")}
-            value={formatEuro(totalInterest, 0)}
+            value={formatPrice(totalInterest, 0)}
             tone="fuel"
           />
           <MetricCard
             label={t("totalPaid")}
-            value={formatEuro(totalPaid, 0)}
+            value={formatPrice(totalPaid, 0)}
             tone="primary"
           />
           <MetricCard
             label={t("trueCost")}
-            value={formatEuro(trueCost, 0)}
+            value={formatPrice(trueCost, 0)}
             tone="ev"
           />
         </div>
