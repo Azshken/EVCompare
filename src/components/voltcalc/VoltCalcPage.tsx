@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { calculateVoltCalc } from "../../utils/voltcalc";
-import { formatEuro } from "../../utils/format";
 import { useI18n } from "../../i18n";
+import { useCurrency } from "../../currency";
 
 type FuelConfig = {
   labelKey: "petrol" | "diesel" | "hybrid";
@@ -43,6 +43,7 @@ export function VoltCalcPage({
   onElectricityPriceChange,
 }: VoltCalcPageProps) {
   const { t, locale } = useI18n();
+  const { formatPrice, toDisplay, fromDisplay, code } = useCurrency();
   const selectedFuel = fuelSettings[fuelType];
 
   const calculationFuel = useMemo(() => ({
@@ -61,6 +62,10 @@ export function VoltCalcPage({
   }, [distance, calculationFuel, evConsumption, electricityPrice]);
 
   const safeSliderPercent = ((distance - 5000) / (50000 - 5000)) * 100;
+
+  const fuelDisplayPrice = toDisplay(selectedFuel.price);
+  const elecDisplayPrice = toDisplay(electricityPrice);
+  const perYearLabel = `${code}/year`;
 
   return (
     <div className="page-section voltcalc-page">
@@ -153,17 +158,17 @@ export function VoltCalcPage({
                       className="price-input"
                       type="number"
                       step="0.01"
-                      value={selectedFuel.price}
+                      value={fuelDisplayPrice.toFixed(2)}
                       onChange={(e) =>
                         onFuelSettingChange(
                           fuelType,
                           "price",
-                          Number(e.target.value),
+                          fromDisplay(Number(e.target.value)),
                         )
                       }
                       aria-label={t("fuelPrice")}
                     />
-                    <span className="price-unit">EUR/L</span>
+                    <span className="price-unit">{code}/L</span>
                   </div>
                   <div className="inline-tabs" role="group" aria-label={t("fuelPrice")}>
                     <button
@@ -187,21 +192,21 @@ export function VoltCalcPage({
               <div className="stat-row">
                 <span className="stat-label">{t("costPer100")}</span>
                 <span className="stat-value-inline fuel">
-                  {formatEuro(results.fuelCostPer100, 2)}
+                  {formatPrice(results.fuelCostPer100, 2)}
                 </span>
               </div>
 
               <div className="total-row">
                 <span className="total-amount fuel">
-                  {formatEuro(results.annualFuelCost, 2)}
+                  {formatPrice(results.annualFuelCost, 2)}
                 </span>
-                <span className="total-unit">{t("perYear")}</span>
+                <span className="total-unit">{perYearLabel}</span>
               </div>
 
               <div className="subcost-row">
                 <span className="subcost-label">{t("includesOil")} </span>
                 <span className="subcost-value">
-                  {formatEuro(results.annualOilChangeCost, 2)}
+                  {formatPrice(results.annualOilChangeCost, 2)}
                 </span>
               </div>
             </div>
@@ -260,13 +265,13 @@ export function VoltCalcPage({
                       className="price-input"
                       type="number"
                       step="0.001"
-                      value={electricityPrice}
+                      value={elecDisplayPrice.toFixed(3)}
                       onChange={(e) =>
-                        onElectricityPriceChange(Number(e.target.value))
+                        onElectricityPriceChange(fromDisplay(Number(e.target.value)))
                       }
                       aria-label={t("electricityPrice")}
                     />
-                    <span className="price-unit">EUR/kWh</span>
+                    <span className="price-unit">{code}/kWh</span>
                   </div>
                   <div className="charging-buttons">
                     <div className="charging-title">{t("charging")}</div>
@@ -293,15 +298,15 @@ export function VoltCalcPage({
               <div className="stat-row">
                 <span className="stat-label">{t("costPer100")}</span>
                 <span className="stat-value-inline ev">
-                  {formatEuro(results.evCostPer100, 2)}
+                  {formatPrice(results.evCostPer100, 2)}
                 </span>
               </div>
 
               <div className="total-row">
                 <span className="total-amount ev">
-                  {formatEuro(results.annualEvCost, 2)}
+                  {formatPrice(results.annualEvCost, 2)}
                 </span>
-                <span className="total-unit">{t("perYear")}</span>
+                <span className="total-unit">{perYearLabel}</span>
               </div>
             </div>
           </div>
@@ -314,7 +319,7 @@ export function VoltCalcPage({
           <div className="stats-grid">
             <div className="stat-box">
               <div className="metric-value ev">
-                {formatEuro(results.monthlySavings, 2)}
+                {formatPrice(results.monthlySavings, 2)}
               </div>
               <div className="metric-label">{t("monthlyEvSaving")}</div>
             </div>
@@ -326,7 +331,7 @@ export function VoltCalcPage({
             </div>
             <div className="stat-box">
               <div className="metric-value ev">
-                {formatEuro(results.savingsFiveYears, 2)}
+                {formatPrice(results.savingsFiveYears, 2)}
               </div>
               <div className="metric-label">{t("fiveYearSavings")}</div>
             </div>
@@ -359,7 +364,7 @@ export function VoltCalcPage({
           </div>
         </div>
         <div className="banner-amount">
-          {formatEuro(results.annualSavings, 2)} EUR
+          {formatPrice(results.annualSavings, 2)}
         </div>
       </section>
     </div>
