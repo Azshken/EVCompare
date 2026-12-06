@@ -8,7 +8,7 @@ type CurrencyValue = {
   currency: Currency;
   setCurrency: (c: Currency) => void;
   rate: number;
-  formatPrice: (eurValue: number, decimals?: number) => string;
+  formatPrice: (eurValue: number | null | undefined, decimals?: number) => string;
   toDisplay: (eurValue: number) => number;
   fromDisplay: (displayValue: number) => number;
   symbol: string;
@@ -57,6 +57,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
     setCurrency: setCurrencyState,
     rate,
     formatPrice: (eurValue, decimals = 0) => {
+      if (eurValue == null || !Number.isFinite(eurValue)) return "–";
       const display = isCzk ? eurValue * rate : eurValue;
       const locale = isCzk ? "cs-CZ" : "en-EU";
       return new Intl.NumberFormat(locale, {

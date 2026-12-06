@@ -92,7 +92,7 @@ export function CarSelectPage({
   onCompareModeChange,
   onCompareIdsChange,
 }: CarSelectPageProps) {
-  const { t, locale, lang } = useI18n();
+  const { t, lang } = useI18n();
   const { formatPrice } = useCurrency();
   const saved = readSelectState();
   const [brand, setBrand] = useState(saved?.brand ?? "all");
