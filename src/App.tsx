@@ -15,6 +15,7 @@ import { ArticlePage } from "./components/common/ArticlePage";
 import { EmbedWidget } from "./components/common/EmbedWidget";
 import { getLandingBySlug } from "./data/landingPages";
 import { getArticleBySlug } from "./data/articles";
+import { SITE_URL } from "./config/site";
 import { calculateMonthlyPayment } from "./utils/finance";
 import { useCurrency } from "./currency";
 import { clamp } from "./utils/number";
@@ -910,7 +911,7 @@ function App() {
             "@context": "https://schema.org",
             "@type": "WebSite",
             name: "EVCompare",
-            url: "https://evcompare-seven.vercel.app/",
+            url: SITE_URL + "/",
             description: t("seoHomeDescription"),
           }}
         />

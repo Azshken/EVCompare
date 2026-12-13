@@ -2,7 +2,7 @@
 
 Web app that calculates EV vs petrol running costs and financing options.
 
-Live demo: https://evcompare-seven.vercel.app (will move to evcompare.io)
+Live demo: see SITE_URL in src/config/site.ts (will move to a custom domain)
 
 ## Features
 
@@ -46,7 +46,7 @@ npm run dev
 Add a savings teaser to any page with one line. The widget is mobile-friendly (100% width, max-width constrained) and always shows a "Powered by EVCompare" link back to the site.
 
 ```html
-<script src="https://evcompare-seven.vercel.app/embed.js" data-km="18000" data-car="tesla-model-3"></script>
+<script src="https://YOUR_DOMAIN/embed.js" data-km="18000" data-car="tesla-model-3"></script>
 ```
 
 Optional attributes: `data-km` (annual km), `data-car` (catalog id), `data-width`, `data-height`.

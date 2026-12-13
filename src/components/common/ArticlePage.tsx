@@ -5,6 +5,7 @@ import { useI18n } from "../../i18n";
 import { Seo } from "./Seo";
 import type { ArticleMeta } from "../../data/articles";
 import { landingPages } from "../../data/landingPages";
+import { SITE_URL } from "../../config/site";
 import placeholderBody from "../../content/placeholder-article.md?raw";
 
 const bodies: Record<string, string> = {
@@ -45,7 +46,7 @@ export function ArticlePage({ article, onBack }: ArticlePageProps) {
           description: article.description[lang],
           author: { "@type": "Organization", name: "EVCompare" },
           publisher: { "@type": "Organization", name: "EVCompare" },
-          mainEntityOfPage: `https://evcompare-seven.vercel.app/clanok/${article.slug}`,
+          mainEntityOfPage: `${SITE_URL}/clanok/${article.slug}`,
         }}
       />
 

@@ -2,6 +2,7 @@ import { useI18n } from "../../i18n";
 import { useCurrency } from "../../currency";
 import { calculateVoltCalc } from "../../utils/voltcalc";
 import { Seo } from "./Seo";
+import { SITE_URL } from "../../config/site";
 
 interface EmbedWidgetProps {
   km: number;
@@ -46,7 +47,7 @@ export function EmbedWidget({ km, carLabel }: EmbedWidgetProps) {
         <strong>{formatPrice(result.annualSavings, 0)}</strong>
       </p>
       <a
-        href="https://evcompare-seven.vercel.app/"
+        href={SITE_URL + "/"}
         target="_blank"
         rel="noopener noreferrer"
         style={{ fontSize: "0.8rem", color: "#6b7280" }}

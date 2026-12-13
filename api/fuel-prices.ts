@@ -1,5 +1,6 @@
 /// <reference types="node" />
 import type { IncomingMessage, ServerResponse } from 'http';
+import { SITE_URL } from '../src/config/site.js';
 
 export default async function handler(
   req: IncomingMessage,
@@ -8,7 +9,7 @@ export default async function handler(
   try {
     const response = await fetch('https://sk.fuelo.net/prices', {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; EVCompareBot/1.0; +https://evcompare-seven.vercel.app)',
+        'User-Agent': `Mozilla/5.0 (compatible; EVCompareBot/1.0; +${SITE_URL})`,
         'Accept': 'text/html',
       },
     });

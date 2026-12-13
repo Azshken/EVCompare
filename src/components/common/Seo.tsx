@@ -1,8 +1,8 @@
 import { Head } from 'vite-react-ssg'
 import { useI18n } from '../../i18n'
+import { SITE_URL } from '../../config/site'
 
-const BASE = 'https://evcompare-seven.vercel.app'
-const OG_IMAGE = `${BASE}/og-image.png`
+const OG_IMAGE = `${SITE_URL}/og-image.png`
 
 interface SeoProps {
   title: string
@@ -14,7 +14,7 @@ interface SeoProps {
 
 export function Seo({ title, description, path, jsonLd, noindex }: SeoProps) {
   const { lang } = useI18n()
-  const url = `${BASE}${path === '/' ? '/' : path}`
+  const url = `${SITE_URL}${path === '/' ? '/' : path}`
   const locale = lang === 'sk' ? 'sk_SK' : 'en_GB'
 
   return (
