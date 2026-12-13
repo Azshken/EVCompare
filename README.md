@@ -40,3 +40,16 @@ npm run dev
 - `src/components/loancalc/` — financing calculator
 - `src/utils/` — calculation logic
 - `src/styles/` — global styles
+
+## Embed widget
+
+Add a savings teaser to any page with one line. The widget is mobile-friendly (100% width, max-width constrained) and always shows a "Powered by EVCompare" link back to the site.
+
+```html
+<script src="https://evcompare-seven.vercel.app/embed.js" data-km="18000" data-car="tesla-model-3"></script>
+```
+
+Optional attributes: `data-km` (annual km), `data-car` (catalog id), `data-width`, `data-height`.
+
+Test page: open `public/embed-test.html` (or `/embed-test.html` after build) to see the widget render.
+

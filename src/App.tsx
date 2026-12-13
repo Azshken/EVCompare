@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type TouchEvent } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
 import { LeadCaptureSection } from "./components/common/LeadCaptureSection";
 import { LoanCalcPage } from "./components/loancalc/LoanCalcPage";
@@ -8,11 +9,19 @@ import { CarDetailsPage } from "./components/carselect/CarDetailsPage";
 import { PrivacyPage } from "./components/common/PrivacyPage";
 import { PartnersPage } from "./components/common/PartnersPage";
 import { BlogPage } from "./components/common/BlogPage";
+import { Seo } from "./components/common/Seo";
+import { ComparisonLanding } from "./components/common/ComparisonLanding";
+import { ArticlePage } from "./components/common/ArticlePage";
+import { EmbedWidget } from "./components/common/EmbedWidget";
+import { getLandingBySlug } from "./data/landingPages";
+import { getArticleBySlug } from "./data/articles";
 import { calculateMonthlyPayment } from "./utils/finance";
 import { useCurrency } from "./currency";
 import { clamp } from "./utils/number";
 import { calculateVoltCalc, type FuelType } from "./utils/voltcalc";
 import { useI18n } from "./i18n";
+import evModels from "./data/evModels.json";
+import type { EvModel } from "./components/carselect/CarSelectPage";
 
 type AppView = "voltcalc" | "loancalc" | "carselect";
 type SwitchDirection = "forward" | "backward";
@@ -185,15 +194,110 @@ function normaliseVoltCalcState(value: unknown): VoltCalcState {
   };
 }
 
-function getCarIdFromPath(): string | null {
-  if (typeof window === "undefined") return null;
-  const match = window.location.pathname.match(/^\/car\/([^/]+)$/);
+function getCarIdFromPath(pathname: string): string | null {
+  const match = pathname.match(/^\/car\/([^/]+)$/);
   return match ? decodeURIComponent(match[1]) : null;
+}
+
+function getPageFromPath(pathname: string): "main" | "privacy" | "partners" | "blog" | "landing" | "article" | "embed" {
+  if (pathname === "/privacy") return "privacy";
+  if (pathname === "/partners") return "partners";
+  if (pathname === "/blog") return "blog";
+  if (pathname === "/embed") return "embed";
+  if (pathname.startsWith("/porovnanie/")) return "landing";
+  if (pathname.startsWith("/clanok/")) return "article";
+  return "main";
+}
+
+function getLandingSlug(pathname: string): string | null {
+  const match = pathname.match(/^\/porovnanie\/([^/]+)$/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+function getArticleSlug(pathname: string): string | null {
+  const match = pathname.match(/^\/clanok\/([^/]+)$/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+const carById = new Map(
+  (evModels as EvModel[]).map((car) => [car.id, car] as const),
+);
+
+function carLabel(car: EvModel): string {
+  return `${car.brand} ${car.model}${car.variant ? ` ${car.variant}` : ""}`;
+}
+
+function carRef(car: EvModel): { id: string; label: string; price: number | null } {
+  return { id: car.id, label: carLabel(car), price: car.price ?? null };
+}
+
+type ShareParams = {
+  km?: number;
+  elec?: number;
+  fuel?: number;
+  cur?: "EUR" | "CZK";
+  car?: string;
+  cars?: string[];
+};
+
+function parseShareParams(search: string): ShareParams {
+  const params = new URLSearchParams(search);
+  const result: ShareParams = {};
+
+  const km = Number(params.get("km"));
+  if (Number.isFinite(km)) result.km = clamp(km, 5000, 50000);
+
+  const elec = Number(params.get("elec"));
+  if (Number.isFinite(elec)) result.elec = clamp(elec, 0, 5);
+
+  const fuel = Number(params.get("fuel"));
+  if (Number.isFinite(fuel)) result.fuel = clamp(fuel, 0, 10);
+
+  const cur = params.get("cur");
+  if (cur === "EUR" || cur === "CZK") result.cur = cur;
+
+  const car = params.get("car");
+  if (car && carById.has(car)) result.car = car;
+
+  const carsRaw = params.get("cars");
+  if (carsRaw) {
+    const ids = carsRaw
+      .split(",")
+      .map((id) => id.trim())
+      .filter((id) => carById.has(id))
+      .slice(0, 5);
+    if (ids.length > 0) result.cars = ids;
+  }
+
+  return result;
+}
+
+function buildShareSearch(state: {
+  km: number;
+  elec: number;
+  fuel: number;
+  cur: "EUR" | "CZK";
+  carId: string | null;
+  checkedIds: string[];
+}): string {
+  const params = new URLSearchParams();
+  params.set("km", String(Math.round(state.km)));
+  params.set("elec", state.elec.toFixed(3));
+  params.set("fuel", state.fuel.toFixed(3));
+  params.set("cur", state.cur);
+  if (state.carId && carById.has(state.carId)) params.set("car", state.carId);
+  if (state.checkedIds.length > 0) params.set("cars", state.checkedIds.join(","));
+  return params.toString();
 }
 
 function App() {
   const { t, locale } = useI18n();
-  const { formatPrice } = useCurrency();
+  const { formatPrice, currency, setCurrency } = useCurrency();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const pathname = location.pathname;
+  const appliedShareRef = useRef(false);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [activeView, setActiveView] = useState<AppView>(() =>
     readStorage<AppView>("evcompare-active-view", "voltcalc"),
   );
@@ -224,32 +328,121 @@ function App() {
   const [switchDirection, setSwitchDirection] =
     useState<SwitchDirection>("forward");
   const [stageKey, setStageKey] = useState(0);
-  const [carId, setCarId] = useState<string | null>(() => getCarIdFromPath());
-  const [page, setPage] = useState<"main" | "privacy" | "partners" | "blog">(() => {
-    if (typeof window === "undefined") return "main";
-    if (window.location.pathname === "/privacy") return "privacy";
-    if (window.location.pathname === "/partners") return "partners";
-    if (window.location.pathname === "/blog") return "blog";
-    return "main";
-  });
+  const [carId, setCarId] = useState<string | null>(() => getCarIdFromPath(pathname));
+  const [page, setPage] = useState<"main" | "privacy" | "partners" | "blog" | "landing" | "article" | "embed">(() =>
+    getPageFromPath(pathname),
+  );
+  const [landingSlug, setLandingSlug] = useState<string | null>(() => getLandingSlug(pathname));
+  const [articleSlug, setArticleSlug] = useState<string | null>(() => getArticleSlug(pathname));
   const [leadSending, setLeadSending] = useState(false);
   const [leadError, setLeadError] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
 
   useEffect(() => {
-    function handlePopState() {
-      setCarId(getCarIdFromPath());
-      const path = window.location.pathname;
-      if (path === "/privacy") setPage("privacy");
-      else if (path === "/partners") setPage("partners");
-      else if (path === "/blog") setPage("blog");
-      else setPage("main");
+    setCarId(getCarIdFromPath(pathname));
+    setPage(getPageFromPath(pathname));
+    setLandingSlug(getLandingSlug(pathname));
+    setArticleSlug(getArticleSlug(pathname));
+  }, [pathname]);
+
+  // Apply shareable params once on mount (client only).
+  useEffect(() => {
+    if (appliedShareRef.current || typeof window === "undefined") return;
+    appliedShareRef.current = true;
+
+    const shared = parseShareParams(window.location.search);
+    if (Object.keys(shared).length === 0) return;
+
+    if (shared.km != null || shared.elec != null || shared.fuel != null) {
+      setVoltCalc((prev) => {
+        const next = { ...prev };
+        if (shared.km != null) next.distance = shared.km;
+        if (shared.elec != null) {
+          next.electricitySettings = {
+            ...next.electricitySettings,
+            [next.electricityMode]: { price: shared.elec },
+          };
+        }
+        if (shared.fuel != null) {
+          next.fuelSettings = {
+            ...next.fuelSettings,
+            [next.fuelType]: {
+              ...next.fuelSettings[next.fuelType],
+              price: shared.fuel,
+            },
+          };
+        }
+        return next;
+      });
     }
 
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
+    if (shared.cur) setCurrency(shared.cur);
+
+    if (shared.car) {
+      const model = carById.get(shared.car);
+      if (model) {
+        const ref = carRef(model);
+        setSelectedCar(ref);
+        if (ref.price != null) {
+          setLoanCalc((prev) => ({
+            ...prev,
+            price: ref.price as number,
+            downPayment: Math.min(prev.downPayment, ref.price as number),
+          }));
+        }
+      }
+    }
+
+    if (shared.cars) {
+      const refs = shared.cars
+        .map((id) => carById.get(id))
+        .filter((model): model is EvModel => model != null)
+        .map(carRef);
+      setCheckedCars(refs);
+    }
+  }, [setCurrency]);
+
+  // Keep the URL in sync with the current calculator state.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (pathname !== "/") return;
+
+    const search = buildShareSearch({
+      km: voltCalc.distance,
+      elec: voltCalc.electricitySettings[voltCalc.electricityMode].price,
+      fuel: voltCalc.fuelSettings[voltCalc.fuelType].price,
+      cur: currency,
+      carId: selectedCar?.id ?? null,
+      checkedIds: checkedCars.map((c) => c.id),
+    });
+
+    const next = `${pathname}${search ? `?${search}` : ""}${window.location.hash}`;
+    if (next !== window.location.pathname + window.location.search + window.location.hash) {
+      window.history.replaceState({}, "", next);
+    }
+  }, [
+    pathname,
+    voltCalc.distance,
+    voltCalc.electricityMode,
+    voltCalc.electricitySettings,
+    voltCalc.fuelType,
+    voltCalc.fuelSettings,
+    currency,
+    selectedCar,
+    checkedCars,
+  ]);
+
+  async function copyResultLink() {
+    if (typeof window === "undefined" || typeof navigator === "undefined") return;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 2000);
+    } catch {
+      setLinkCopied(false);
+    }
+  }
 
   useEffect(() => {
     window.localStorage.setItem(
@@ -394,13 +587,15 @@ function App() {
 
   function openCar(nextCarId: string) {
     setCarId(nextCarId);
-    window.history.pushState({}, "", `/car/${encodeURIComponent(nextCarId)}`);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    navigate(`/car/${encodeURIComponent(nextCarId)}`);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   function closeCar() {
     setCarId(null);
-    window.history.pushState({}, "", "/");
+    navigate("/");
   }
 
   function goNext() {
@@ -698,17 +893,49 @@ function App() {
 
   function closePage() {
     setPage("main");
-    window.history.pushState({}, "", "/");
+    navigate("/");
   }
 
   return (
-    <AppShell title={page === "blog" ? t("blogTitle") : activeView === "carselect" && page === "main" && !carId ? t("heroTitleModels") : t("heroTitle")}>
+    <AppShell
+      title={page === "blog" ? t("blogTitle") : activeView === "carselect" && page === "main" && !carId ? t("heroTitleModels") : t("heroTitle")}
+      hideHero={page === "landing" || page === "article" || page === "embed"}
+    >
+      {page === "main" && !carId && (
+        <Seo
+          title={t("seoHomeTitle")}
+          description={t("seoHomeDescription")}
+          path="/"
+          jsonLd={{
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "EVCompare",
+            url: "https://evcompare-seven.vercel.app/",
+            description: t("seoHomeDescription"),
+          }}
+        />
+      )}
       {page === "privacy" ? (
         <PrivacyPage onBack={closePage} />
       ) : page === "partners" ? (
         <PartnersPage onBack={closePage} />
       ) : page === "blog" ? (
         <BlogPage onBack={closePage} />
+      ) : page === "landing" && landingSlug ? (
+        (() => {
+          const landing = getLandingBySlug(landingSlug);
+          return landing ? <ComparisonLanding page={landing} /> : null;
+        })()
+      ) : page === "article" && articleSlug ? (
+        (() => {
+          const article = getArticleBySlug(articleSlug);
+          return article ? <ArticlePage article={article} onBack={closePage} /> : null;
+        })()
+      ) : page === "embed" ? (
+        <EmbedWidget
+          km={Number(new URLSearchParams(location.search).get("km")) || 18000}
+          carLabel={new URLSearchParams(location.search).get("car")}
+        />
       ) : carId ? (
         <CarDetailsPage carId={carId} onBack={closeCar} onNavigate={(id) => setCarId(id)} />
       ) : (
@@ -734,6 +961,26 @@ function App() {
                   {tab.label}
                 </button>
               ))}
+            </div>
+
+            <div className="share-row" style={{ display: "flex", justifyContent: "flex-end", marginTop: "0.75rem" }}>
+              <button
+                type="button"
+                className="share-link-btn"
+                onClick={copyResultLink}
+                style={{
+                  background: "var(--color-surface-2, #f3f4f6)",
+                  border: "1px solid var(--color-border)",
+                  borderRadius: "8px",
+                  padding: "0.4rem 0.8rem",
+                  fontSize: "0.85rem",
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  color: "var(--color-text)",
+                }}
+              >
+                {linkCopied ? t("linkCopied") : t("copyLink")}
+              </button>
             </div>
 
             <div

@@ -295,6 +295,42 @@ const DICT = {
   blogNav: { en: "Blog", sk: "Blog" },
   blogTitle: { en: "LFP vs NMC batteries", sk: "Batérie LFP vs NMC" },
   blogArticleTitle: { en: "LFP vs NMC batteries (Li-Ion)", sk: "Batérie LFP vs NMC (Li-Ion)" },
+
+  // SEO titles and descriptions
+  seoHomeTitle: {
+    en: "EVCompare – EV vs petrol savings & financing",
+    sk: "EVCompare – Porovnanie EV a spaľovacích áut | Úspory a financovanie",
+  },
+  seoHomeDescription: {
+    en: "Calculate your EV running-cost savings versus petrol or diesel and explore financing options. Compare models, range and efficiency.",
+    sk: "Vypočítajte si úspory na prevádzke elektrického auta oproti benzínu alebo nafte. Porovnajte modely, dojazd, spotrebu a možnosti financovania.",
+  },
+  seoPrivacyTitle: {
+    en: "Privacy policy – EVCompare",
+    sk: "Zásady ochrany súkromia – EVCompare",
+  },
+  seoPrivacyDescription: {
+    en: "How EVCompare processes your data when you request EV savings and financing offers.",
+    sk: "Ako EVCompare spracúva vaše údaje pri žiadosti o ponuky na úspory a financovanie EV.",
+  },
+  seoPartnersTitle: {
+    en: "For dealerships & partners – EVCompare",
+    sk: "Pre predajcov a partnerov – EVCompare",
+  },
+  seoPartnersDescription: {
+    en: "Receive high-intent EV leads from users who already calculated savings and selected models.",
+    sk: "Získajte relevantné dopyty na EV od používateľov, ktorí si už vypočítali úspory a vybrali modely.",
+  },
+  seoBlogTitle: {
+    en: "LFP vs NMC batteries – EVCompare blog",
+    sk: "Batérie LFP vs NMC – Blog EVCompare",
+  },
+  seoBlogDescription: {
+    en: "What is the difference between LFP and NMC battery chemistries in electric cars and which one fits you better.",
+    sk: "Aký je rozdiel medzi batériami LFP a NMC v elektrických autách a ktorá sa vám hodí viac.",
+  },
+  copyLink: { en: "Copy link", sk: "Kopírovať odkaz" },
+  linkCopied: { en: "Link copied", sk: "Odkaz skopírovaný" },
 } as const;
 
 export type DictKey = keyof typeof DICT;

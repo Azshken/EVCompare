@@ -243,7 +243,14 @@ export function CarDetailsPage({ carId, onBack, onNavigate }: CarDetailsPageProp
       <section className={`surface-card car-details-card${isFamily ? " has-family" : ""}`}>
         <div className="car-details-header">
           {car.imageUrl && (
-            <img className="car-details-image" src={car.imageUrl} alt="" />
+            <img
+              className="car-details-image"
+              src={car.imageUrl}
+              alt={`${car.brand} ${car.model}`}
+              width={480}
+              height={270}
+              loading="lazy"
+            />
           )}
           <h2>{title}</h2>
           {!isFamily && <div className="car-details-price">{formatPrice(car.price)}</div>}

@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useI18n } from '../i18n';
 import { useCurrency } from '../currency';
 
@@ -7,6 +8,7 @@ type ThemeMode = 'light' | 'dark';
 interface AppShellProps {
   children: ReactNode;
   title?: string;
+  hideHero?: boolean;
 }
 
 function getInitialTheme(): ThemeMode {
@@ -41,23 +43,22 @@ function FlagUK() {
   );
 }
 
-export function AppShell({ children, title }: AppShellProps) {
+export function AppShell({ children, title, hideHero }: AppShellProps) {
   const { t, lang, setLang } = useI18n();
   const { currency, setCurrency } = useCurrency();
+  const navigate = useNavigate();
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
 
   useEffect(() => {
+    if (typeof document === 'undefined') return;
     document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem('theme', theme);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('theme', theme);
+    }
   }, [theme]);
 
   function toggleTheme() {
     setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
-  }
-
-  function navigate(path: string) {
-    window.history.pushState({}, '', path);
-    window.dispatchEvent(new PopStateEvent('popstate'));
   }
 
   return (
@@ -153,9 +154,11 @@ export function AppShell({ children, title }: AppShellProps) {
         </div>
       </header>
 
-      <section className="hero hero-static">
-        <h1>{title ?? t('heroTitle')}</h1>
-      </section>
+      {!hideHero && (
+        <section className="hero hero-static">
+          <h1>{title ?? t('heroTitle')}</h1>
+        </section>
+      )}
 
       <section className="page-section">{children}</section>
 

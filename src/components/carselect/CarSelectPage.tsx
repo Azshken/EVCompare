@@ -350,7 +350,17 @@ export function CarSelectPage({
               }}
             >
               <div className="car-image-placeholder">
-                {car.imageUrl ? <img src={car.imageUrl} alt="" /> : <span>{car.brand}</span>}
+                {car.imageUrl ? (
+                  <img
+                    src={car.imageUrl}
+                    alt={`${car.brand} ${car.model}`}
+                    width={320}
+                    height={180}
+                    loading="lazy"
+                  />
+                ) : (
+                  <span>{car.brand}</span>
+                )}
               </div>
               <div className="car-info">
                 <h3>
@@ -597,7 +607,17 @@ function CompareTable({
                   <>
                     <div className="compare-car-header">
                       <div className="compare-car-image">
-                        {car.imageUrl ? <img src={car.imageUrl} alt="" /> : <span>{car.brand}</span>}
+                        {car.imageUrl ? (
+                          <img
+                            src={car.imageUrl}
+                            alt={`${car.brand} ${car.model}`}
+                            width={80}
+                            height={48}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <span>{car.brand}</span>
+                        )}
                       </div>
                       {familyVariants(car).length > 1 && (
                         <div className="compare-variant-btns">
