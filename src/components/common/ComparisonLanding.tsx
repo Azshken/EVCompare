@@ -70,7 +70,7 @@ export function ComparisonLanding({ page }: ComparisonLandingProps) {
 
   const related = page.relatedSlugs
     .map((slug) => landingPages.find((item) => item.slug === slug))
-    .filter((item): item is LandingPage => item != null);
+    .filter((item): item is LandingPage => item != null && !item.draft);
 
   const title = `${h1} – EVCompare`;
   const description =
@@ -80,7 +80,7 @@ export function ComparisonLanding({ page }: ComparisonLandingProps) {
 
   return (
     <div className="comparison-landing surface-card" style={{ padding: "1.5rem", maxWidth: "860px", margin: "0 auto" }}>
-      <Seo title={title} description={description} path={`/porovnanie/${page.slug}`} />
+      <Seo title={title} description={description} path={`/porovnanie/${page.slug}`} noindex={!!page.draft} />
 
       <button type="button" className="car-back-btn" onClick={() => navigate("/")}>
         ← {t("back")}

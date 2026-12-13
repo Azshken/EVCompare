@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import { useI18n } from "../../i18n";
 import { Seo } from "./Seo";
 import type { ArticleMeta } from "../../data/articles";
+import { landingPages } from "../../data/landingPages";
 import placeholderBody from "../../content/placeholder-article.md?raw";
 
 const bodies: Record<string, string> = {
@@ -20,13 +21,23 @@ export function ArticlePage({ article, onBack }: ArticlePageProps) {
   const navigate = useNavigate();
   const body = bodies[article.slug] ?? "";
 
+  const visibleRelated = article.related.filter((item) => {
+    const match = item.href.match(/^\/porovnanie\/([^/]+)$/);
+    if (match) {
+      const lp = landingPages.find((p) => p.slug === match[1]);
+      return !lp?.draft;
+    }
+    return true;
+  });
+
   return (
     <div className="blog-page surface-card">
       <Seo
         title={`${article.title[lang]} – EVCompare`}
         description={article.description[lang]}
         path={`/clanok/${article.slug}`}
-        jsonLd={{
+        noindex={!!article.draft}
+        jsonLd={article.draft ? undefined : {
           "@context": "https://schema.org",
           "@type": "Article",
           headline: article.title[lang],
@@ -51,13 +62,13 @@ export function ArticlePage({ article, onBack }: ArticlePageProps) {
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{body}</ReactMarkdown>
       </article>
 
-      {article.related.length > 0 && (
+      {visibleRelated.length > 0 && (
         <section style={{ marginTop: "1.5rem" }}>
           <h2 style={{ fontSize: "1.1rem" }}>
             {lang === "sk" ? "Súvisiace" : "Related"}
           </h2>
           <ul style={{ paddingLeft: "1.2rem", marginTop: "0.5rem" }}>
-            {article.related.map((item) => (
+            {visibleRelated.map((item) => (
               <li key={item.href}>
                 <button
                   type="button"

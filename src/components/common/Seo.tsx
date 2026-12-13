@@ -9,9 +9,10 @@ interface SeoProps {
   description: string
   path: string
   jsonLd?: Record<string, unknown>
+  noindex?: boolean
 }
 
-export function Seo({ title, description, path, jsonLd }: SeoProps) {
+export function Seo({ title, description, path, jsonLd, noindex }: SeoProps) {
   const { lang } = useI18n()
   const url = `${BASE}${path === '/' ? '/' : path}`
   const locale = lang === 'sk' ? 'sk_SK' : 'en_GB'
@@ -35,6 +36,7 @@ export function Seo({ title, description, path, jsonLd }: SeoProps) {
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={OG_IMAGE} />
+      {noindex && <meta name="robots" content="noindex, nofollow" />}
       {jsonLd && (
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       )}

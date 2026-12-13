@@ -4,6 +4,8 @@ export interface ArticleMeta {
   date: string;
   description: { sk: string; en: string };
   related: { label: { sk: string; en: string }; href: string }[];
+  noindex?: boolean;
+  draft?: boolean;
   cta: {
     label: { sk: string; en: string };
     href: string;
@@ -39,6 +41,7 @@ export const articles: ArticleMeta[] = [
       },
       href: "/?km=18000&elec=0.173&fuel=1.834&car=tesla-model-3",
     },
+    draft: true,
   },
 ];
 
