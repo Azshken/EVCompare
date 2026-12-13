@@ -299,17 +299,9 @@ function App() {
   const pathname = location.pathname;
   const appliedShareRef = useRef(false);
   const [linkCopied, setLinkCopied] = useState(false);
-  const [activeView, setActiveView] = useState<AppView>(() =>
-    readStorage<AppView>("evcompare-active-view", "voltcalc"),
-  );
-  const [voltCalc, setVoltCalc] = useState<VoltCalcState>(() =>
-    normaliseVoltCalcState(
-      readStorage<unknown>("evcompare-voltcalc", defaultVoltCalcState),
-    ),
-  );
-  const [loanCalc, setLoanCalc] = useState<LoanCalcState>(() =>
-    readStorage<LoanCalcState>("evcompare-loancalc", defaultLoanCalcState),
-  );
+  const [activeView, setActiveView] = useState<AppView>("voltcalc");
+  const [voltCalc, setVoltCalc] = useState<VoltCalcState>(defaultVoltCalcState);
+  const [loanCalc, setLoanCalc] = useState<LoanCalcState>(defaultLoanCalcState);
   const [leadForm, setLeadForm] = useState<LeadFormState>(defaultLeadFormState);
   const [selectedCar, setSelectedCar] = useState<{
     id: string;
@@ -318,13 +310,9 @@ function App() {
   } | null>(null);
   const [checkedCars, setCheckedCars] = useState<
     { id: string; label: string; price: number | null }[]
-  >(() => readStorage("evcompare-checked-cars", []));
-  const [compareMode, setCompareMode] = useState(() =>
-    readStorage("evcompare-compare-mode", false),
-  );
-  const [compareIds, setCompareIds] = useState<string[]>(() =>
-    readStorage("evcompare-compare-ids", []),
-  );
+  >([]);
+  const [compareMode, setCompareMode] = useState(false);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
   const [leadSubmitted, setLeadSubmitted] = useState(false);
   const [switchDirection, setSwitchDirection] =
     useState<SwitchDirection>("forward");
@@ -346,6 +334,16 @@ function App() {
     setLandingSlug(getLandingSlug(pathname));
     setArticleSlug(getArticleSlug(pathname));
   }, [pathname]);
+
+  // Apply saved state after mount so first render matches SSG.
+  useEffect(() => {
+    setActiveView(readStorage<AppView>("evcompare-active-view", "voltcalc"));
+    setVoltCalc(normaliseVoltCalcState(readStorage<unknown>("evcompare-voltcalc", defaultVoltCalcState)));
+    setLoanCalc(readStorage<LoanCalcState>("evcompare-loancalc", defaultLoanCalcState));
+    setCheckedCars(readStorage("evcompare-checked-cars", []));
+    setCompareMode(readStorage("evcompare-compare-mode", false));
+    setCompareIds(readStorage("evcompare-compare-ids", []));
+  }, []);
 
   // Apply shareable params once on mount (client only).
   useEffect(() => {

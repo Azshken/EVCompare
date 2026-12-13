@@ -11,13 +11,6 @@ interface AppShellProps {
   hideHero?: boolean;
 }
 
-function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'dark';
-  const saved = window.localStorage.getItem('theme');
-  if (saved === 'light' || saved === 'dark') return saved;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
 function FlagSK() {
   return (
     <img
@@ -47,7 +40,18 @@ export function AppShell({ children, title, hideHero }: AppShellProps) {
   const { t, lang, setLang } = useI18n();
   const { currency, setCurrency } = useCurrency();
   const navigate = useNavigate();
-  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [theme, setTheme] = useState<ThemeMode>("dark");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') {
+      setTheme(saved);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setTheme('dark');
+    } else {
+      setTheme('light');
+    }
+  }, []);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;

@@ -17,15 +17,16 @@ type CurrencyValue = {
 
 const CurrencyContext = createContext<CurrencyValue | null>(null);
 
-function readCurrency(): Currency {
-  if (typeof window === "undefined") return "EUR";
-  const saved = window.localStorage.getItem("evcompare-currency");
-  return saved === "CZK" ? "CZK" : "EUR";
-}
-
 export function CurrencyProvider({ children }: { children: ReactNode }) {
-  const [currency, setCurrencyState] = useState<Currency>(readCurrency);
+  const [currency, setCurrencyState] = useState<Currency>("EUR");
   const [rate, setRate] = useState(FALLBACK_RATE);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("evcompare-currency");
+    if (saved === "CZK" || saved === "EUR") {
+      setCurrencyState(saved);
+    }
+  }, []);
 
   useEffect(() => {
     window.localStorage.setItem("evcompare-currency", currency);

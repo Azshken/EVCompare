@@ -94,14 +94,14 @@ export function CarSelectPage({
 }: CarSelectPageProps) {
   const { t, lang } = useI18n();
   const { formatPrice } = useCurrency();
-  const saved = readSelectState();
-  const [brand, setBrand] = useState(saved?.brand ?? "all");
-  const [type, setType] = useState(saved?.type ?? "all");
-  const [view, setView] = useState<ViewMode>(saved?.view === "list" ? "list" : "tiles");
-  const [search, setSearch] = useState(saved?.search ?? "");
-  const [sortBy, setSortBy] = useState<SortKey>(saved?.sortBy ?? "price");
-  const [sortDir, setSortDir] = useState<SortDir>(saved?.sortDir === "desc" ? "desc" : "asc");
-  const [selectedId, setSelectedId] = useState<string | null>(saved?.selectedId ?? null);
+  const [brand, setBrand] = useState("all");
+  const [type, setType] = useState("all");
+  const [view, setView] = useState<ViewMode>("tiles");
+  const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState<SortKey>("price");
+  const [sortDir, setSortDir] = useState<SortDir>("asc");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   const brands = useMemo(
     () => ["all", ...Array.from(new Set(cars.map((c) => c.brand))).sort()],
@@ -111,6 +111,24 @@ export function CarSelectPage({
     () => ["all", ...Array.from(new Set(cars.map((c) => c.type))).sort()],
     [],
   );
+
+  useEffect(() => {
+    const saved = readSelectState();
+    if (saved) {
+      if (saved.brand) setBrand(saved.brand);
+      if (saved.type) setType(saved.type);
+      if (saved.view === "list" || saved.view === "tiles") setView(saved.view);
+      if (typeof saved.search === "string") setSearch(saved.search);
+      if (saved.sortBy) setSortBy(saved.sortBy);
+      if (saved.sortDir === "asc" || saved.sortDir === "desc") setSortDir(saved.sortDir);
+      if (saved.selectedId !== undefined) setSelectedId(saved.selectedId);
+    }
+    const mq = window.matchMedia("(max-width: 719px)");
+    setIsMobile(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
 
   useEffect(() => {
     window.localStorage.setItem(
@@ -206,7 +224,6 @@ export function CarSelectPage({
   }
 
     function enterCompare() {
-    const isMobile = typeof window !== "undefined" && window.innerWidth < 720;
     const max = isMobile ? 2 : 5;
     const fromChecked = checkedIds.slice(0, max);
     const slots = fromChecked.length >= 2
@@ -242,7 +259,6 @@ export function CarSelectPage({
   }
 
   if (compareMode) {
-    const isMobile = typeof window !== "undefined" && window.innerWidth < 720;
     const visibleIds = isMobile ? compareIds.slice(0, 2) : compareIds;
     const comparedCars = visibleIds.map((id) => cars.find((c) => c.id === id) ?? null);
 

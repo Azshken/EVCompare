@@ -344,14 +344,15 @@ type I18nValue = {
 
 const I18nContext = createContext<I18nValue | null>(null);
 
-function readLang(): Lang {
-  if (typeof window === "undefined") return "sk";
-  const saved = window.localStorage.getItem("evcompare-lang");
-  return saved === "en" ? "en" : "sk";
-}
-
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(readLang);
+  const [lang, setLangState] = useState<Lang>("sk");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("evcompare-lang");
+    if (saved === "en" || saved === "sk") {
+      setLangState(saved);
+    }
+  }, []);
 
   useEffect(() => {
     window.localStorage.setItem("evcompare-lang", lang);
