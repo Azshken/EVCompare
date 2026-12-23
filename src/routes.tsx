@@ -20,7 +20,14 @@ export const routes: RouteRecord[] = [
   { path: '/privacy', element: <Root /> },
   { path: '/partners', element: <Root /> },
   { path: '/blog', element: <Root /> },
-  { path: '/car/:id', element: <Root /> },
+  {
+    path: '/car/:id',
+    element: <Root />,
+    getStaticPaths: async () => {
+      const models = (await import('./data/evModels.json')).default as { id: string }[];
+      return models.map((m) => `/car/${encodeURIComponent(m.id)}`);
+    },
+  },
   ...landingPages.map((page) => ({
     path: `/porovnanie/${page.slug}`,
     element: <Root />,
