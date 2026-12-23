@@ -1,10 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/car/:path*",
-      "destination": "/index.html"
-    },
-    {
       "source": "/porovnanie/:path*",
       "destination": "/index.html"
     },
