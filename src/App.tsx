@@ -895,9 +895,32 @@ function App() {
     navigate("/");
   }
 
+  const routeCar = carId ? carById.get(carId) : undefined;
+  const routeCarLabel = routeCar ? carLabel(routeCar) : null;
+  const routeCarFacts = routeCar
+    ? [
+        routeCar.range != null ? `${routeCar.range} km` : null,
+        routeCar.battery != null ? `${routeCar.battery} kWh` : null,
+        routeCar.price != null ? formatPrice(routeCar.price) : null,
+      ].filter((part): part is string => part !== null)
+    : [];
+  const routeCarDescription = routeCarLabel
+    ? routeCarFacts.length > 0
+      ? `${routeCarLabel} — ${routeCarFacts.join(", ")}`
+      : routeCarLabel
+    : null;
+
   return (
     <AppShell
-      title={page === "blog" ? t("blogTitle") : activeView === "carselect" && page === "main" && !carId ? t("heroTitleModels") : t("heroTitle")}
+      title={
+        routeCarLabel
+          ? routeCarLabel
+          : page === "blog"
+            ? t("blogTitle")
+            : activeView === "carselect" && page === "main" && !carId
+              ? t("heroTitleModels")
+              : t("heroTitle")
+      }
       hideHero={page === "landing" || page === "article" || page === "embed"}
     >
       {page === "main" && !carId && (
@@ -912,6 +935,13 @@ function App() {
             url: SITE_URL + "/",
             description: t("seoHomeDescription"),
           }}
+        />
+      )}
+      {routeCar && routeCarLabel && routeCarDescription && (
+        <Seo
+          title={`${routeCarLabel} | EVCompare`}
+          description={routeCarDescription}
+          path={`/car/${encodeURIComponent(routeCar.id)}`}
         />
       )}
       {page === "privacy" ? (
