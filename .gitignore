@@ -13,6 +13,7 @@ dist-ssr
 *.local
 sources
 
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -26,4 +27,4 @@ sources
 tsconfig.api.tsbuildinfo
 robots.txt
 sitemap.xml
-.scratch
+
