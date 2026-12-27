@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+	
+
+<script>
+	"use strict";function _typeof(t){return(_typeof="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t})(t)}!function(){var t=function(){var t,e,o=[],n=window,r=n;for(;r;){try{if(r.frames.__tcfapiLocator){t=r;break}}catch(t){}if(r===n.top)break;r=r.parent}t||(!function t(){var e=n.document,o=!!n.frames.__tcfapiLocator;if(!o)if(e.body){var r=e.createElement("iframe");r.style.cssText="display:none",r.name="__tcfapiLocator",e.body.appendChild(r)}else setTimeout(t,5);return!o}(),n.__tcfapi=function(){for(var t=arguments.length,n=new Array(t),r=0;r<t;r++)n[r]=arguments[r];if(!n.length)return o;"setGdprApplies"===n[0]?n.length>3&&2===parseInt(n[1],10)&&"boolean"==typeof n[3]&&(e=n[3],"function"==typeof n[2]&&n[2]("set",!0)):"ping"===n[0]?"function"==typeof n[2]&&n[2]({gdprApplies:e,cmpLoaded:!1,cmpStatus:"stub"}):o.push(n)},n.addEventListener("message",(function(t){var e="string"==typeof t.data,o={};if(e)try{o=JSON.parse(t.data)}catch(t){}else o=t.data;var n="object"===_typeof(o)&&null!==o?o.__tcfapiCall:null;n&&window.__tcfapi(n.command,n.version,(function(o,r){var a={__tcfapiReturn:{returnValue:o,success:r,callId:n.callId}};t&&t.source&&t.source.postMessage&&t.source.postMessage(e?JSON.stringify(a):a,"*")}),n.parameter)}),!1))};"undefined"!=typeof module?module.exports=t:t()}();
+</script>
+<script>
+	window.__gpp_addFrame=function(e){if(!window.frames[e])if(document.body){var t=document.createElement("iframe");t.style.cssText="display:none",t.name=e,document.body.appendChild(t)}else window.setTimeout(window.__gpp_addFrame,10,e)},window.__gpp_stub=function(){var e=arguments;if(__gpp.queue=__gpp.queue||[],__gpp.events=__gpp.events||[],!e.length||1==e.length&&"queue"==e[0])return __gpp.queue;if(1==e.length&&"events"==e[0])return __gpp.events;var t=e[0],p=e.length>1?e[1]:null,s=e.length>2?e[2]:null;if("ping"===t)p({gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:["2:tcfeuv2","5:tcfcav1","6:uspv1","7:usnat","8:usca","9:usva","10:usco","11:usut","12:usct"],cmpId:0,sectionList:[],applicableSections:[],gppString:"",parsedSections:{}},!0);else if("addEventListener"===t){"lastId"in __gpp||(__gpp.lastId=0),__gpp.lastId++;var n=__gpp.lastId;__gpp.events.push({id:n,callback:p,parameter:s}),p({eventName:"listenerRegistered",listenerId:n,data:!0,pingData:{gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:["2:tcfeuv2","5:tcfcav1","6:uspv1","7:usnat","8:usca","9:usva","10:usco","11:usut","12:usct"],cmpId:0,sectionList:[],applicableSections:[],gppString:"",parsedSections:{}}},!0)}else if("removeEventListener"===t){for(var a=!1,i=0;i<__gpp.events.length;i++)if(__gpp.events[i].id==s){__gpp.events.splice(i,1),a=!0;break}p({eventName:"listenerRemoved",listenerId:s,data:a,pingData:{gppVersion:"1.1",cmpStatus:"stub",cmpDisplayStatus:"hidden",signalStatus:"not ready",supportedAPIs:["2:tcfeuv2","5:tcfcav1","6:uspv1","7:usnat","8:usca","9:usva","10:usco","11:usut","12:usct"],cmpId:0,sectionList:[],applicableSections:[],gppString:"",parsedSections:{}}},!0)}else"hasSection"===t?p(!1,!0):"getSection"===t||"getField"===t?p(null,!0):__gpp.queue.push([].slice.apply(e))},window.__gpp_msghandler=function(e){var t="string"==typeof e.data;try{var p=t?JSON.parse(e.data):e.data}catch(e){p=null}if("object"==typeof p&&null!==p&&"__gppCall"in p){var s=p.__gppCall;window.__gpp(s.command,(function(p,n){var a={__gppReturn:{returnValue:p,success:n,callId:s.callId}};e.source.postMessage(t?JSON.stringify(a):a,"*")}),"parameter"in s?s.parameter:null,"version"in s?s.version:"1.1")}},"__gpp"in window&&"function"==typeof window.__gpp||(window.__gpp=window.__gpp_stub,window.addEventListener("message",window.__gpp_msghandler,!1),window.__gpp_addFrame("__gppLocator"));
+</script>
+
+<script>
+	const CONSENT_STORAGE_KEY = 'consentData';
+	
+	const consentTypes = {
+		gdpr: 'gdpr',
+		usnat: 'usnat'
+	};
+	
+	// Using ids instead of names as the usnat api does not provide vendor names
+	const vendorIds = {
+		googleAdvertisingProducts: '5f1aada6b8e05c306c0597d7',
+		covatic: '622b1a2a293cdf2be28075f2',
+		permutive: '5f369a02b8e05c2f2d546a40',
+		bauerMediaGroup: '5f8036e6145f6b2baf93e3d6'
+	};
+	
+	const purposeNames = {
+		storeAndAccess: 'Store and/or access information on a device',
+		selectPersonalisedAds: 'Use profiles to select personalised advertising',
+		createPersonalisedAdProfiles: 'Create profiles for personalised advertising'
+	};
+
+	// Track consent checks and granted status
+	const consentChecks = {
+		gdpr: { checked: false, applies: false},
+		usnat: { checked: false, applies: false}
+	};
+
+	// Function to initialize GPT with corejs function
+	function initializeGpt() {
+		if (coreJs.isReady) {
+			parkers_dfp.init(window.dfpData);
+			return;
+		}
+		
+		coreJs.chainCompleteCallbacks.push(function() {
+			parkers_dfp.init(window.dfpData);
+		});
+	}
+
+	// Stores consent data to be used by permutive and covatic
+	function storeConsentData(consentType, consentedVendors) {
+		const consentData = {
+			type: consentType,
+			consentedVendors: consentedVendors,
+			timestamp: new Date().getTime()
+		};
+
+		localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(consentData));
+	}
+
+	function initialiseWithNoRegion() {
+		// Non-region users have no privacy laws to consider, therefore we treat them as having consented to all required vendors
+		const consentedVendors = [
+			vendorIds.googleAdvertisingProducts,
+			vendorIds.covatic,
+			vendorIds.permutive,
+			vendorIds.bauerMediaGroup
+		];
+
+		console.log('CMP: No region applies');
+		console.log(`CMP: Consented vendor ids - ${JSON.stringify(consentedVendors)}`);
+
+		storeConsentData('none', consentedVendors);
+		initializeGpt();
+	}
+
+ function hasVendorConsent(consentedVendorIds, vendorId) {
+		if (!consentedVendorIds) {
+			console.warn('Vendor consent data is not set');
+			return false;
+		}
+
+		return consentedVendorIds.some(function (consentedVendorId) {
+			return consentedVendorId === vendorId;
+		});
+	}
+	
+	function hasConsentedPurpose(consentedPurposeNames, purposeName) {
+		if (!consentedPurposeNames) {
+			console.warn('Consented purposes data is not set');
+			return false;
+		}
+
+		return consentedPurposeNames.some(function (consentedPurposeName) {
+			return consentedPurposeName === purposeName;
+		});
+	}
+
+	function hasCustomVendorPurposes(consentedPurposeNames) {
+		// The following purposes are the minimum required for Bauer's ad scripts, these must all be consented.
+		return hasConsentedPurpose(consentedPurposeNames, purposeNames.createPersonalisedAdProfiles)
+			&& hasConsentedPurpose(consentedPurposeNames, purposeNames.selectPersonalisedAds)
+			&& hasConsentedPurpose(consentedPurposeNames, purposeNames.storeAndAccess);
+	}
+	
+	// On successfully getting vendor consents, store consent data in local storage and fire consented ad scripts
+	function onGetVendorConsents(consentType, consentedVendorIds, consentedPurposeNames, success) {
+		if (!success) {
+			console.error(`Failed to get ${consentType} vendor consents`);
+			return;
+		}
+
+		let consentedVendors = [];
+		let hasRequiredCustomVendorPurposes = hasCustomVendorPurposes(consentedPurposeNames);
+
+		if (hasVendorConsent(consentedVendorIds, vendorIds.googleAdvertisingProducts)) {
+			consentedVendors.push(vendorIds.googleAdvertisingProducts);
+		}
+
+		if (hasVendorConsent(consentedVendorIds, vendorIds.covatic)) {
+			consentedVendors.push(vendorIds.covatic);
+		}
+
+		if (hasVendorConsent(consentedVendorIds, vendorIds.permutive)) {
+			consentedVendors.push(vendorIds.permutive);
+		}
+
+		// 'Bauer Media Group' is a custom vendor and, as such, requires the custom vendor purposes to be consented to as well
+		if (hasVendorConsent(consentedVendorIds, vendorIds.bauerMediaGroup) && hasRequiredCustomVendorPurposes) {
+			consentedVendors.push(vendorIds.bauerMediaGroup);
+			console.info('Admiral: loading script');
+			// script tags haven't been added here because the partial view is called from inside JavaScript code (see ConsentManagementScript View)
+(function() {
+    var admiralScript = document.createElement('script');
+    admiralScript.async = true;
+    admiralScript.src = 'https://www.parkers.co.uk/polite-msg-js/';
+    document.head.appendChild(admiralScript);
+})();
+		}
+
+		console.log(`CMP: ${consentType} applies`);
+		console.log(`CMP: Consented vendor ids - ${JSON.stringify(consentedVendors)}`);
+		
+		storeConsentData(consentType, consentedVendors);
+		initializeGpt();
+	}
+
+	window._sp_queue = [];
+	window._sp_ = {
+		config: {
+			accountId: 296,
+			baseEndpoint: 'https://cmp.parkers.co.uk',
+			propertyId: 1021,
+			groupId: '5e5155d22d47738ac1cd84f4',
+			usnat: {},
+			gdpr: {},
+			events: {
+				onMessageReady: function () {
+					console.log('[event] onMessageReady', arguments);
+				},
+				onMessageReceiveData: function () {
+					console.log('[event] onMessageReceiveData', arguments);
+				},
+				onSPReady: function () {
+					console.log('[event] onSPReady', arguments);
+				},
+				onError: function () {
+					console.log('[event] onError', arguments);
+				},
+				onMessageChoiceSelect: function () {
+					console.log('[event] onMessageChoiceSelect', arguments);
+				},
+				onConsentReady: function (consentType, consentUUID, euconsent, info) {
+					console.log('[event] onConsentReady', arguments);
+					
+					// The sourcepoint onConsentReady event fires once for each consent region on a page load (gdpr and usnat)
+					// Since a user could be one or neither of these, we must wait until both region events have fired, store
+					// their respective consent status, then determine whether to use the given regional consent or treat it as a non-region.
+
+					// onConsentReady fires regions on page load before the user has accepted or rejected, as well as when the user has selected an option.
+					// In this case, the consentUUID for the user's profile will be undefined, so we want to ignore that case.
+					const userHasSelectedConsentOption = !!consentUUID;
+
+					if (consentType === consentTypes.gdpr) {
+						consentChecks.gdpr.checked = true;
+						consentChecks.gdpr.applies = info.applies;
+
+						if (info.applies && userHasSelectedConsentOption) {
+							window.__tcfapi('getCustomVendorConsents', 2, function (data, success) {
+								// Can't use 'data.consentedVendors' here as that only includes custom vendors (missing vendors such as Permutive and Covatic)
+								const consentedVendorIds = [];
+								
+								for (const [vendorId, grantData] of Object.entries(data.grants)) {
+									if (grantData.vendorGrant) {
+										consentedVendorIds.push(vendorId);
+									}
+								}
+								
+								const consentedPurposes = data.consentedPurposes.map(function (purpose) {
+									return purpose.name;
+								})
+								
+								onGetVendorConsents(consentTypes.gdpr, consentedVendorIds, consentedPurposes, success);
+							});
+						}
+					}
+
+					if (consentType === consentTypes.usnat) {
+						consentChecks.usnat.checked = true;
+						consentChecks.usnat.applies = info.applies;
+
+						if (info.applies && userHasSelectedConsentOption) {
+							window._sp_.usnat.getUserConsents(function (consents, success) {
+								const consentedVendorIds = consents.vendors
+									.filter(function (vendor) {
+										return vendor.consented;
+									})
+									.map(function(consentedVendor) {
+										return consentedVendor._id;
+									})
+								
+								// TODO Should create a separate array for 'requiredCustomVendorPurposes'
+								// as the purposes defined here may not always be equal to the required purposes
+								
+								// US regions are treated as having consented to all purposes
+								const consentedPurposes = Object.values(purposeNames);
+								
+								onGetVendorConsents(consentTypes.usnat, consentedVendorIds, consentedPurposes, success);
+							});
+						}
+					}
+					
+					if (consentChecks.gdpr.checked
+						&& consentChecks.usnat.checked
+						&& !consentChecks.gdpr.applies
+						&& !consentChecks.usnat.applies) {
+
+						initialiseWithNoRegion()
+					}
+
+				},
+				onPrivacyManagerAction: function () {
+					console.log('[event] onPrivacyManagerAction', arguments);
+				},
+				onPMCancel: function () {
+					console.log('[event] onPMCancel', arguments);
+				}
+			}
+		}
+	}
+</script>
+
+<script src='https://cmp.parkers.co.uk/unified/wrapperMessagingWithoutDetection.js' async></script>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="robots" content="noindex, nofollow" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+	<title>404 - Page not found</title>
+
+	<link type="text/css" rel="stylesheet" href="https://parkers-assets.bauersecure.com/css/error-2b871d2665.min.css" />
+	<link type="text/css" rel="stylesheet" href="https://parkers-assets.bauersecure.com/css/icons/foundation-icons.css" />
+	<link type="text/css" rel="stylesheet" href="//fonts.googleapis.com/css?family=Roboto+Condensed:300,400,700" />
+	<script type="text/javascript">
+	(function() {
+		window.dm = window.dm ||{ AjaxData:[]};
+		window.dm.AjaxEvent = function(et, d, ssid, ad) {
+			dm.AjaxData.push({ et:et, d:d, ssid:ssid, ad:ad});
+			window.DotMetricsObj && DotMetricsObj.onAjaxDataUpdate();
+		};
+		var d = document, h = d.getElementsByTagName('head')[0], s = d.createElement('script');
+		s.type = 'text/javascript';
+		s.async = true;
+		s.src='https://uk-script.dotmetrics.net/door.js?id=11373';
+		h.appendChild(s);
+	} ());
+</script>
+</head>
+<body>
+
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl+ '&gtm_auth=aid-I-0lB9YbgOCpsoLHPg&gtm_preview=env-3&gtm_cookies_win=x';f.parentNode.insertBefore(j,f);})(window, document,'script','bauerDataLayer','GTM-WM34QH');</script>
+
+	<div class="error-root">
+		<div class="error-root__container">
+			<header class="error-header  clearfix">
+					<a href="/" class="error-header__logo error-header__logo--link">
+						<span class="error-header__logo__icon fi-home"></span>
+					</a>
+					<form action="https://www.parkers.co.uk/search/" method="get" class="error-header__search">
+						<input type="text" name="query" placeholder="Search parkers.co.uk" class="error-header__search__input" />
+						<button type="submit" class="error-header__search__button">Go</button>
+					</form>
+			</header>
+			<div class="error-body bg-shocked-man clearfix">
+				<div class="error-panel">
+						<div class="error-panel__code">
+							<span class="error-panel__code__number">404</span> Error
+						</div>
+						<h1 class="error-panel__text">Page not found</h1>
+				</div>
+				
+
+<div class="error-description">
+	<p>Sorry, the page or file you are looking for could not be found.</p>
+	<p>It may have been moved, deleted or old.</p>
+	<p>Visit the <a href="/">homepage</a> or use the search box above to continue.</p>
+</div>
+			</div>
+			<footer class="error-footer clearfix">
+				<a href="http://www.bauermedia.co.uk" target="_blank" class="error-footer__bauer-logo">
+					<img src=https://static-cdn.bauersecure.com/Common/Logos/bauer.117x52.png alt="Bauer Media logo" class="bauer" />
+				</a>
+
+				<p class="error-footer__copyright">
+					&copy; 1972-2026&nbsp;&nbsp;Bauer Consumer Media Ltd
+				</p>
+				<p class="error-footer__company-info">
+					Registered in England &amp; Wales (company no. 01176085) at Media House, Peterborough Business Park, Peterborough, PE2 6EA
+				</p>
+			</footer>
+		</div>
+	</div>
+
+	<script>
+		if (bauerDataLayer) {
+			bauerDataLayer.push({
+				event: 'GA_VirtualPageview',
+				gaVirtualPageUrl: '/error/404' + window.location.pathname
+			});
+		}
+	</script>
+
+</body>
+</html>
