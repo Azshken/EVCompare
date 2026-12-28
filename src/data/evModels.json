@@ -1469,21 +1469,22 @@
     "battery": 82,
     "power": 210,
     "topSpeed": 180,
-    "price": 42530,
+    "price": 44830,
     "eco": 6,
     "wltp": 16.4,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/skoda-elroq.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://webapps.skoda-auto.sk/Cenniky-a-katalogy/cenniky/Skoda_Elroq_cennik.pdf",
     "heatPump": false,
     "recommended": false,
+    "family": "skoda-elroq",
     "specs": {
       "drive": "RWD",
       "peakPower": "210 kW (286 PS)",
       "batteryType": "Li-Ion (NMC)",
-      "batteryNetGross": "82 (82) kWh",
+      "batteryNetGross": "77 (82) kWh",
       "dcMax": "175 kW",
       "dcTime": "0:28 h",
       "acTime": "8 h",
@@ -1492,7 +1493,8 @@
       "acceleration": "6.6 s",
       "consumption": "15.0 kWh/100 km",
       "range": "545 km",
-      "heatPump": "Áno"
+      "heatPump": "Áno",
+      "torque": "545 Nm"
     }
   },
   {
@@ -2590,7 +2592,11 @@
     "imageUrl": "/cars/byd-seal.webp",
     "priceListUrl": null,
     "heatPump": false,
-    "recommended": false
+    "recommended": false,
+    "family": "byd-seal-u",
+    "specs": {
+      "torque": null
+    }
   },
   {
     "id": "byd-tang",
@@ -2896,16 +2902,22 @@
     "battery": 52,
     "power": 155,
     "topSpeed": 160,
-    "price": 31190,
+    "price": 33490,
     "eco": 7,
     "wltp": 13.9,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/skoda-epiq.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://webapps.skoda-auto.sk/Cenniky-a-katalogy/cenniky/Skoda_Epiq_cennik.pdf",
     "heatPump": false,
-    "recommended": false
+    "recommended": false,
+    "family": "skoda-epiq",
+    "specs": {
+      "drive": "FWD",
+      "topSpeed": "160 km/h",
+      "torque": "290 Nm"
+    }
   },
   {
     "id": "audi-a6-avant-e-tron",
@@ -3822,7 +3834,7 @@
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/byd-ds.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.byd.com/material/byd-site/sk/pdfs/BYD_DOLPHIN%20SURF_SK.pdf",
     "heatPump": false,
     "recommended": false,
     "family": "byd-dolphin-surf",
@@ -3863,7 +3875,7 @@
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/byd-ds.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.byd.com/material/byd-site/sk/pdfs/BYD_DOLPHIN%20SURF_SK.pdf",
     "heatPump": false,
     "recommended": false,
     "family": "byd-dolphin-surf",
@@ -3904,7 +3916,7 @@
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/byd-ds.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.byd.com/material/byd-site/sk/pdfs/BYD_DOLPHIN%20SURF_SK.pdf",
     "heatPump": false,
     "recommended": false,
     "family": "byd-dolphin-surf",
@@ -3938,14 +3950,14 @@
     "battery": 58,
     "power": 140,
     "topSpeed": 160,
-    "price": 36450,
+    "price": 41190,
     "eco": 6,
     "wltp": 14.2,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/cupra-born.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.cupraofficial.sk/dam/files/download/da7ef6ea50f054e8e8f38ff533f7d896e078291f/15fa9b613201a17b57b270be3c7cf2ee/36b908a5-f191-4910-bfaf-541cc8558998/Born-PA_24_11_2026(2)n.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "cupra-born",
@@ -3964,7 +3976,9 @@
       "range": "484 km",
       "heatPump": "Áno",
       "turningCircle": "10.5 m",
-      "v2l": "Extra"
+      "v2l": "Extra",
+      "power30min": "70 kW (95 PS)",
+      "torque": "350 Nm"
     }
   },
   {
@@ -3977,14 +3991,14 @@
     "battery": 79,
     "power": 170,
     "topSpeed": 160,
-    "price": 42180,
+    "price": 46980,
     "eco": 6,
     "wltp": 14.4,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/cupra-born.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.cupraofficial.sk/dam/files/download/da7ef6ea50f054e8e8f38ff533f7d896e078291f/15fa9b613201a17b57b270be3c7cf2ee/36b908a5-f191-4910-bfaf-541cc8558998/Born-PA_24_11_2026(2)n.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "cupra-born",
@@ -4003,7 +4017,9 @@
       "range": "627 km",
       "heatPump": "Áno",
       "turningCircle": "10.5 m",
-      "v2l": "Extra"
+      "v2l": "Extra",
+      "power30min": "70 kW (95 PS)",
+      "torque": "350 Nm"
     }
   },
   {
@@ -4016,14 +4032,14 @@
     "battery": 79,
     "power": 240,
     "topSpeed": 200,
-    "price": 44460,
+    "price": 49280,
     "eco": 5,
     "wltp": 14.1,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/cupra-born.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.cupraofficial.sk/dam/files/download/da7ef6ea50f054e8e8f38ff533f7d896e078291f/15fa9b613201a17b57b270be3c7cf2ee/36b908a5-f191-4910-bfaf-541cc8558998/Born-PA_24_11_2026(2)n.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "cupra-born",
@@ -4042,7 +4058,9 @@
       "range": "631 km",
       "heatPump": "Áno",
       "turningCircle": "10.5 m",
-      "v2l": "Áno"
+      "v2l": "Áno",
+      "power30min": "89 kW (121 PS)",
+      "torque": "545 Nm"
     }
   },
   {
@@ -4172,14 +4190,14 @@
     "battery": 37,
     "power": 99,
     "topSpeed": 160,
-    "price": 25510,
+    "price": 30010,
     "eco": 7,
     "wltp": 13.8,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/cupra-raval.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.cupraofficial.sk/dam/files/download/72d06499fcc4d6d67836e890471d7bc4afca9629/cf200ac0410219cde9907e9ff259b8a2/86b6001d-f6f2-4de8-b3ee-1481b52362ac/Raval_24_11_2026n.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "cupra-raval",
@@ -4198,7 +4216,9 @@
       "range": "305 km",
       "heatPump": "Áno",
       "turningCircle": "10.9 m",
-      "v2l": "Extra"
+      "v2l": "Extra",
+      "power30min": null,
+      "torque": "264 Nm"
     }
   },
   {
@@ -4211,14 +4231,14 @@
     "battery": 52,
     "power": 155,
     "topSpeed": 160,
-    "price": 30070,
+    "price": 34770,
     "eco": 7,
     "wltp": 13.6,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/cupra-raval.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.cupraofficial.sk/dam/files/download/72d06499fcc4d6d67836e890471d7bc4afca9629/cf200ac0410219cde9907e9ff259b8a2/86b6001d-f6f2-4de8-b3ee-1481b52362ac/Raval_24_11_2026n.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "cupra-raval",
@@ -4237,7 +4257,9 @@
       "range": "448 km",
       "heatPump": "Áno",
       "turningCircle": "10.9 m",
-      "v2l": "Extra"
+      "v2l": "Extra",
+      "power30min": "45 kW (61 PS)",
+      "torque": "290 Nm"
     }
   },
   {
@@ -4250,14 +4272,14 @@
     "battery": 52,
     "power": 166,
     "topSpeed": 175,
-    "price": 32650,
+    "price": 37550,
     "eco": 6,
     "wltp": 13.8,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/cupra-raval.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.cupraofficial.sk/dam/files/download/72d06499fcc4d6d67836e890471d7bc4afca9629/cf200ac0410219cde9907e9ff259b8a2/86b6001d-f6f2-4de8-b3ee-1481b52362ac/Raval_24_11_2026n.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "cupra-raval",
@@ -4276,7 +4298,9 @@
       "range": "394 km",
       "heatPump": "Áno",
       "turningCircle": "11.0 m",
-      "v2l": "Áno"
+      "v2l": "Áno",
+      "power30min": "45 kW (61 PS)",
+      "torque": "290 Nm"
     }
   },
   {
@@ -4296,7 +4320,7 @@
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/byd-sealion7.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.byd.com/material/__EU/byd-site/sk/pdfs/sealion_7_new/SEALION%207%20(2026)_SK_web.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "byd-sealion-7",
@@ -4314,8 +4338,9 @@
       "consumption": "19.9 kWh/100 km",
       "range": "482 km",
       "heatPump": "Áno",
-      "turningCircle": "5.9 m",
-      "v2l": "Áno"
+      "turningCircle": "5.85 m",
+      "v2l": "Áno",
+      "torque": "380 Nm"
     }
   },
   {
@@ -4335,7 +4360,7 @@
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/byd-sealion7.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.byd.com/material/__EU/byd-site/sk/pdfs/sealion_7_new/SEALION%207%20(2026)_SK_web.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "byd-sealion-7",
@@ -4353,8 +4378,9 @@
       "consumption": "21.4 kWh/100 km",
       "range": "456 km",
       "heatPump": "Áno",
-      "turningCircle": "5.9 m",
-      "v2l": "Áno"
+      "turningCircle": "5.85 m",
+      "v2l": "Áno",
+      "torque": "690 Nm"
     }
   },
   {
@@ -4374,7 +4400,7 @@
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/byd-sealion7.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.byd.com/material/__EU/byd-site/sk/pdfs/sealion_7_new/SEALION%207%20(2026)_SK_web.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "byd-sealion-7",
@@ -4392,8 +4418,9 @@
       "consumption": "21.9 kWh/100 km",
       "range": "502 km",
       "heatPump": "Áno",
-      "turningCircle": "5.9 m",
-      "v2l": "Áno"
+      "turningCircle": "5.85 m",
+      "v2l": "Áno",
+      "torque": "690 Nm"
     }
   },
   {
@@ -4452,7 +4479,7 @@
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/byd-atto3.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.byd.com/material/__EU/byd-site/sk/pdfs/102026/ATTO3_EVO_WEB_SK.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "byd-atto-3",
@@ -4471,7 +4498,8 @@
       "range": "510 km",
       "heatPump": "Áno",
       "turningCircle": "5.4 m",
-      "v2l": "Áno"
+      "v2l": "Áno",
+      "torque": "380 Nm"
     }
   },
   {
@@ -4491,7 +4519,7 @@
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/byd-atto3.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.byd.com/material/__EU/byd-site/sk/pdfs/102026/ATTO3_EVO_WEB_SK.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "byd-atto-3",
@@ -4510,7 +4538,8 @@
       "range": "470 km",
       "heatPump": "Áno",
       "turningCircle": "5.4 m",
-      "v2l": "Áno"
+      "v2l": "Áno",
+      "torque": "560 Nm"
     }
   },
   {
@@ -4523,14 +4552,14 @@
     "battery": 82.5,
     "power": 230,
     "topSpeed": 180,
-    "price": 45690,
+    "price": 46690,
     "eco": 5,
     "wltp": 16.6,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/byd-seal.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.byd.com/material/byd-site/sk/pdfs/042026/sk/SEAL%20(2026)_SK_web.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "byd-seal",
@@ -4549,7 +4578,8 @@
       "range": "570 km",
       "heatPump": "Áno",
       "turningCircle": "5.7 m",
-      "v2l": "Áno"
+      "v2l": "Áno",
+      "torque": "360 Nm"
     }
   },
   {
@@ -4562,14 +4592,14 @@
     "battery": 82.5,
     "power": 390,
     "topSpeed": 180,
-    "price": 50790,
+    "price": 51790,
     "eco": 4,
     "wltp": 18.2,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/byd-seal.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://www.byd.com/material/byd-site/sk/pdfs/042026/sk/SEAL%20(2026)_SK_web.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "byd-seal",
@@ -4588,7 +4618,8 @@
       "range": "520 km",
       "heatPump": "Áno",
       "turningCircle": "5.7 m",
-      "v2l": "Áno"
+      "v2l": "Áno",
+      "torque": "670 Nm"
     }
   },
   {
@@ -5065,14 +5096,14 @@
     "battery": 58,
     "power": 140,
     "topSpeed": 160,
-    "price": 39990,
+    "price": 44590,
     "eco": 6,
     "wltp": 15.5,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/skoda-enyaq.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://webapps.skoda-auto.sk/Cenniky-a-katalogy/cenniky/Nova-Skoda_Enyaq_cennik.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "skoda-enyaq",
@@ -5091,7 +5122,8 @@
       "range": "456 km",
       "heatPump": "Áno",
       "turningCircle": "10.1 m",
-      "v2l": "Extra"
+      "v2l": "Extra",
+      "torque": "350 Nm"
     }
   },
   {
@@ -5104,14 +5136,14 @@
     "battery": 77,
     "power": 210,
     "topSpeed": 180,
-    "price": 44990,
+    "price": 49080,
     "eco": 5,
     "wltp": 15.7,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/skoda-enyaq.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://webapps.skoda-auto.sk/Cenniky-a-katalogy/cenniky/Nova-Skoda_Enyaq_cennik.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "skoda-enyaq",
@@ -5130,7 +5162,8 @@
       "range": "584 km",
       "heatPump": "Áno",
       "turningCircle": "10.1 m",
-      "v2l": "Extra"
+      "v2l": "Extra",
+      "torque": "545 Nm"
     }
   },
   {
@@ -5143,14 +5176,14 @@
     "battery": 77,
     "power": 220,
     "topSpeed": 180,
-    "price": 48990,
+    "price": 51930,
     "eco": 5,
     "wltp": 15.9,
     "kwh90": null,
     "kwh120": null,
     "affiliateUrl": null,
     "imageUrl": "/cars/skoda-enyaq.webp",
-    "priceListUrl": null,
+    "priceListUrl": "https://webapps.skoda-auto.sk/Cenniky-a-katalogy/cenniky/Nova-Skoda_Enyaq_cennik.pdf",
     "heatPump": true,
     "recommended": false,
     "family": "skoda-enyaq",
@@ -5169,7 +5202,8 @@
       "range": "584 km",
       "heatPump": "Áno",
       "turningCircle": "11.5 m",
-      "v2l": "Áno"
+      "v2l": "Áno",
+      "torque": null
     }
   }
 ]

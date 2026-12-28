@@ -12,7 +12,7 @@ dist
 dist-ssr
 *.local
 sources
-
+reports
 
 # Editor directories and files
 .vscode/*
@@ -27,4 +27,4 @@ sources
 tsconfig.api.tsbuildinfo
 robots.txt
 sitemap.xml
-
+enrichment-log.md
